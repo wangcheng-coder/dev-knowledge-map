@@ -23,3 +23,4 @@
 | 类文件 API | [主版本不能单独判断预览](java/class-file-api.md#主版本不能单独判断预览) |
 | 有序映射 | [已有的键放到开头会挪位置](java/sequenced-map.md#已有的键放到开头会挪位置) |
 | 字符串模板 | [直接拼接不会替你转义](java/string-templates.md#直接拼接不会替你转义) |
+| 收集器 | [窗口凑满才交出](java/gatherers.md#窗口凑满才交出) |

@@ -40,6 +40,7 @@ bash demos/run.sh
 | 类文件头和常量池计数 | [ClassFilePeek.java](src/ClassFilePeek.java) | [ClassFilePeek.txt](transcripts/ClassFilePeek.txt) |
 | 有序映射的移动和反转视图 | [SequencedMapOrder.java](src/SequencedMapOrder.java) | [SequencedMapOrder.txt](transcripts/SequencedMapOrder.txt) |
 | 字符串模板的拼接和转义 | [StringTemplateCaution.java](src/StringTemplateCaution.java) | [StringTemplateCaution.txt](transcripts/StringTemplateCaution.txt) |
+| 收集器的窗口和收尾 | [GathererWindow.java](src/GathererWindow.java) | [GathererWindow.txt](transcripts/GathererWindow.txt) |
 | 自调用绕过代理 | [ProxySelfInvocation.java](src/ProxySelfInvocation.java) | [ProxySelfInvocation.txt](transcripts/ProxySelfInvocation.txt) |
 | 循环依赖的早期缓存 | [MiniContainer.java](src/MiniContainer.java) | [MiniContainer.txt](transcripts/MiniContainer.txt) |
 | 两个类加载器 | [TwoClassLoaders.java](src/TwoClassLoaders.java) | [TwoClassLoaders.txt](transcripts/TwoClassLoaders.txt) |

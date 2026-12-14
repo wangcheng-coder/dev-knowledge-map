@@ -40,6 +40,7 @@ run VectorCaution
 run ClassFilePeek
 run SequencedMapOrder
 run StringTemplateCaution
+run GathererWindow
 run ProxySelfInvocation
 run MiniContainer
 run TwoClassLoaders extra

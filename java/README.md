@@ -28,6 +28,7 @@ Java 部分按程序真正执行的顺序写。每一节能在 `demos` 里跑通
 | 22 | [类文件 API](class-file-api.md) | ClassFilePeek |
 | 23 | [有序映射](sequenced-map.md) | SequencedMapOrder |
 | 24 | [字符串模板](string-templates.md) | StringTemplateCaution |
+| 25 | [收集器](gatherers.md) | GathererWindow |
 
 排障时先对现象：
 
@@ -54,6 +55,7 @@ Java 部分按程序真正执行的顺序写。每一节能在 `demos` 里跑通
 | 主版本相同的类被拒绝，或常量池从 0 开始读 | [类文件 API](class-file-api.md) |
 | 已有的键再放到开头却还留在原位，或空映射取第一个抛了异常 | [有序映射](sequenced-map.md) |
 | 拼接进页面的输入没有转义，或把模板当成已经拼好的字符串 | [字符串模板](string-templates.md) |
+| 窗口的最后一段不见了，或集成器返回假以后收尾没跑 | [收集器](gatherers.md) |
 | 读到未提交数据、write 返回后掉电丢失 | [数据访问](data.md) |
 | 事务注解没有生效、循环依赖 | [框架](frameworks.md) |
 
