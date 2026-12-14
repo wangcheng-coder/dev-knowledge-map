@@ -19,6 +19,7 @@ run GenericsErasure
 run EqualsHashCode
 run SealedExhaustiveness
 run RecordEquals
+run SequencedPitfalls
 run OptionalMisuse
 run TryWithResources
 run CloseOrder
