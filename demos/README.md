@@ -17,6 +17,7 @@ bash demos/run.sh
 | 静态初始化只发生一次 | [ClassInitOnce.java](src/ClassInitOnce.java) | [ClassInitOnce.txt](transcripts/ClassInitOnce.txt) |
 | 泛型擦除 | [GenericsErasure.java](src/GenericsErasure.java) | [GenericsErasure.txt](transcripts/GenericsErasure.txt) |
 | 改了哈希键 | [EqualsHashCode.java](src/EqualsHashCode.java) | [EqualsHashCode.txt](transcripts/EqualsHashCode.txt) |
+| Optional 的 orElse 与 get | [OptionalMisuse.java](src/OptionalMisuse.java) | [OptionalMisuse.txt](transcripts/OptionalMisuse.txt) |
 | 资源按声明的反序关闭 | [TryWithResources.java](src/TryWithResources.java) | [TryWithResources.txt](transcripts/TryWithResources.txt) |
 | 后一个资源打开失败时只关已经打开的 | [CloseOrder.java](src/CloseOrder.java) | [CloseOrder.txt](transcripts/CloseOrder.txt) |
 | `add` 的字节码 | [BytecodeSample.java](src/BytecodeSample.java) | [BytecodeSample.javap.txt](transcripts/BytecodeSample.javap.txt) |

@@ -17,6 +17,7 @@ run InitOrder
 run ClassInitOnce
 run GenericsErasure
 run EqualsHashCode
+run OptionalMisuse
 run TryWithResources
 run CloseOrder
 run BytecodeSample

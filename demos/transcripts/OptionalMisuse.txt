@@ -1,0 +1,8 @@
+已有值时 orElse(load()) 仍执行 load，次数=1 结果=ready
+已有值时 orElseGet(load) 不执行 load，次数=0 结果=ready
+空值时 orElseGet 才执行 load，次数=1 结果=loaded
+空 Optional 上 get() 抛出 NoSuchElementException
+Optional.of(null) 抛出 NullPointerException
+ofNullable(null) 是 empty: true
+map 里返回 null 会变成 empty: true
+空值用 orElse 得到 anonymous
