@@ -25,6 +25,7 @@ bash demos/run.sh
 | 资源按声明的反序关闭 | [TryWithResources.java](src/TryWithResources.java) | [TryWithResources.txt](transcripts/TryWithResources.txt) |
 | 后一个资源打开失败时只关已经打开的 | [CloseOrder.java](src/CloseOrder.java) | [CloseOrder.txt](transcripts/CloseOrder.txt) |
 | `add` 的字节码 | [BytecodeSample.java](src/BytecodeSample.java) | [BytecodeSample.javap.txt](transcripts/BytecodeSample.javap.txt) |
+| 外部函数的区域和本地错误 | [ForeignArena.java](src/ForeignArena.java) | [ForeignArena.txt](transcripts/ForeignArena.txt) |
 | 自增丢失 | [LostUpdate.java](src/LostUpdate.java) | [LostUpdate.txt](transcripts/LostUpdate.txt) |
 | 线程池拒绝任务 | [ThreadPoolReject.java](src/ThreadPoolReject.java) | [ThreadPoolReject.txt](transcripts/ThreadPoolReject.txt) |
 | allOf 的取消和提前失败 | [AllOfCancel.java](src/AllOfCancel.java) | [AllOfCancel.txt](transcripts/AllOfCancel.txt) |

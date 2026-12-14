@@ -42,7 +42,7 @@ C 程序还会多两步。编译器产出的目标文件里地址没有完全定
 
 Java 程序的入口是虚拟机本身。虚拟机再按类加载过程定义 `main` 所在的类。两个加载器定义同名类会得到两个 `Class`，演示在 [TwoClassLoaders.txt](../demos/transcripts/TwoClassLoaders.txt)。
 
-JNI 调用本地库时必须遵守平台的调用约定：参数在哪些寄存器、栈谁来清、返回值放哪。本地代码里的崩溃不会变成 Java 异常。
+JNI 调用本地库时必须遵守平台的调用约定：参数在哪些寄存器、栈谁来清、返回值放哪。本地代码里的崩溃不会变成 Java 异常。JDK 22 起的外部函数接口把同一边界收成 `Linker` 和 `Arena`，区域关掉以后不能再读，见 [外部函数和内存](foreign-function.md#区域关闭以后不能再读)。
 
 ## 谁负责释放内存
 
@@ -57,6 +57,6 @@ JNI 调用本地库时必须遵守平台的调用约定：参数在哪些寄存�
 | 优化和后端 | HotSpot 的 C1、C2，或 Graal |
 | 装载 | 类加载器 |
 | 堆 | 垃圾回收器 |
-| 本地边界 | JNI |
+| 本地边界 | JNI，或 JDK 22 起的 [外部函数](foreign-function.md) |
 
 LLVM 把中间表示和多种目标做成了可复用的编译器：https://github.com/llvm/llvm-project 。GCC 是另一套完整编译器：https://github.com/gcc-mirror/gcc 。OpenJDK 同时包含 `javac` 和 HotSpot：https://github.com/openjdk/jdk 。Protobuf 则是“结构如何变成字节，再被另一种语言的运行时读出”的独立项目：https://github.com/protocolbuffers/protobuf 。

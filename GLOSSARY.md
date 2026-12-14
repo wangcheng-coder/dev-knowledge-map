@@ -18,3 +18,4 @@
 | 中断标记 | [中断](java/interrupts.md#中断) |
 | allOf | [取消组合不会取消子任务](java/allof-cancel.md#取消组合不会取消子任务) |
 | 类加载 | [JVM](java/jvm.md) |
+| 外部函数 | [区域关闭以后不能再读](runtime/foreign-function.md#区域关闭以后不能再读) |

@@ -25,6 +25,7 @@ run OptionalMisuse
 run TryWithResources
 run CloseOrder
 run BytecodeSample
+run ForeignArena
 run LostUpdate
 run ThreadPoolReject
 run AllOfCancel
