@@ -26,6 +26,7 @@ run BytecodeSample
 run LostUpdate
 run ThreadPoolReject
 run VirtualThreadSchedule
+run StructuredScope
 run InterruptFlag
 run BufferIndices
 run FrameDecoder

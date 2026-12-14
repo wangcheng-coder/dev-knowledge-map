@@ -12,12 +12,13 @@ Java 部分按程序真正执行的顺序写。每一节能在 `demos` 里跑通
 | 6 | [JVM](jvm.md) | BytecodeSample、TwoClassLoaders、ClassInitOnce |
 | 7 | [并发](concurrency.md) | LostUpdate、ThreadPoolReject |
 | 8 | [虚拟线程](virtual-threads.md) | VirtualThreadSchedule |
-| 9 | [中断](interrupts.md) | InterruptFlag |
-| 10 | [I/O 与网络](io-and-network.md) | BufferIndices、FrameDecoder，并对照 TCP 握手 |
-| 11 | [数据访问](data.md) | IsolationSim、WritePath |
-| 12 | [框架](frameworks.md) | ProxySelfInvocation、MiniContainer |
-| 13 | [工程化](engineering.md) | 构建和测试的步骤，配合上面任一演示 |
-| 14 | [项目索引](projects.md) | 按层跳到外部仓库 |
+| 9 | [结构化并发](structured-concurrency.md) | StructuredScope |
+| 10 | [中断](interrupts.md) | InterruptFlag |
+| 11 | [I/O 与网络](io-and-network.md) | BufferIndices、FrameDecoder，并对照 TCP 握手 |
+| 12 | [数据访问](data.md) | IsolationSim、WritePath |
+| 13 | [框架](frameworks.md) | ProxySelfInvocation、MiniContainer |
+| 14 | [工程化](engineering.md) | 构建和测试的步骤，配合上面任一演示 |
+| 15 | [项目索引](projects.md) | 按层跳到外部仓库 |
 
 排障时先对现象：
 
@@ -31,6 +32,7 @@ Java 部分按程序真正执行的顺序写。每一节能在 `demos` 里跑通
 | 类找不到、同一份 class 变成两种类型 | [JVM](jvm.md) 的类加载 |
 | 计数偏小、任务被拒绝、线程池堆内存 | [并发](concurrency.md) |
 | 套接字在等，别的任务却跑不起来 | [虚拟线程](virtual-threads.md) |
+| 子任务失败后同级还在跑，或方法返回以后还有任务在写 | [结构化并发](structured-concurrency.md) |
 | 后打开的资源没有构造完，或关闭异常盖住了业务异常 | [资源关闭](try-with-resources.md) |
 | 任务吞掉中断后停不下来 | [中断](interrupts.md) |
 | 粘包、半包、Buffer 下标越界 | [I/O 与网络](io-and-network.md) |

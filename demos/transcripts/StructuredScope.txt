@@ -1,0 +1,16 @@
+场景1 子任务失败会取消同级
+fork parse 运行中=1
+parse 失败 运行中=0
+fork load 运行中=1
+load 被取消 运行中=0
+join 失败于 parse 运行中=0
+join 之后再 fork 被拒绝: true
+场景2 全部成功才从 join 返回
+fork read 运行中=1
+read 完成 运行中=0
+fork write 运行中=1
+write 完成 运行中=0
+join 成功 运行中=0
+场景3 不加入作用域的任务
+父任务返回
+写审计 仍在跑，没有人 join 它
