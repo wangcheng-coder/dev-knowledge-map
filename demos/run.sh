@@ -41,6 +41,7 @@ run ClassFilePeek
 run SequencedMapOrder
 run StringTemplateCaution
 run GathererWindow
+run SegmentAlign
 run ProxySelfInvocation
 run MiniContainer
 run TwoClassLoaders extra
