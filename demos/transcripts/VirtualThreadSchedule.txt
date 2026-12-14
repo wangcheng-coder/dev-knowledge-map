@@ -1,0 +1,14 @@
+场景1 套接字阻塞让出载体
+载体 carrier-1 挂上 vt-A
+vt-A 读套接字，阻塞并让出 carrier-1
+载体 carrier-1 挂上 vt-B
+vt-B 算完，结果=2
+载体 carrier-1 挂上 vt-A
+vt-A 读到字节=8
+场景2 synchronized 钉住载体
+载体 carrier-1 挂上 vt-C
+vt-C 持有监视器后阻塞，钉住 carrier-1
+vt-D 已经就绪，载体仍被钉住，所以还没开始
+vt-C 退出监视器，放开 carrier-1
+载体 carrier-1 挂上 vt-D
+vt-D 算完，结果=4

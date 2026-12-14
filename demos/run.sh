@@ -23,6 +23,7 @@ run CloseOrder
 run BytecodeSample
 run LostUpdate
 run ThreadPoolReject
+run VirtualThreadSchedule
 run InterruptFlag
 run BufferIndices
 run FrameDecoder
