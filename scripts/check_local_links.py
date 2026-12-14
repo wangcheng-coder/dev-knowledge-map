@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Check that relative links and images in Markdown point at files in this repo."""
+"""Check that relative links and images in Markdown point at files in this repo.
+
+A link fragment must match a heading anchor in the target Markdown file.
+Anchors are lowercase, punctuation is removed, and spaces become hyphens.
+A repeated heading gets a numeric suffix: the second ``topic`` is ``topic-1``.
+"""
 
 from __future__ import annotations
 
@@ -9,24 +14,51 @@ from pathlib import Path
 
 FENCE = re.compile(r"```.*?```", re.DOTALL)
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$")
+SLUG_PUNCT = re.compile(r"[^\w\- ]", re.UNICODE)
 
 
 def strip_fences(text: str) -> str:
     return FENCE.sub("", text)
 
 
-def link_target(raw: str) -> str | None:
+def heading_slug(title: str) -> str:
+    text = SLUG_PUNCT.sub("", title.strip().lower())
+    return text.replace(" ", "-")
+
+
+def heading_anchors(text: str) -> set[str]:
+    counts: dict[str, int] = {}
+    found: set[str] = set()
+    for line in strip_fences(text).splitlines():
+        match = HEADING.match(line)
+        if not match:
+            continue
+        slug = heading_slug(match.group(1))
+        if not slug:
+            continue
+        seen = counts.get(slug, 0)
+        counts[slug] = seen + 1
+        found.add(slug if seen == 0 else f"{slug}-{seen}")
+    return found
+
+
+def parse_link(raw: str) -> tuple[str, str | None] | None:
     target = raw.strip()
     if target.startswith("<") and ">" in target:
         target = target[1 : target.index(">")].strip()
-    if not target or target.startswith("#"):
+    if not target:
         return None
     if target[0] not in "\"'" and " " in target:
         target = target.split()[0]
-    target = target.split("#", 1)[0].strip()
-    if not target or target.startswith(("http://", "https://", "mailto:", "ftp://")):
+    if target.startswith(("http://", "https://", "mailto:", "ftp://")):
         return None
-    return target
+    path, _, fragment = target.partition("#")
+    path = path.strip()
+    fragment = fragment.strip() or None
+    if not path and fragment is None:
+        return None
+    return path, fragment
 
 
 def broken_links(root: Path) -> list[str]:
@@ -38,17 +70,28 @@ def broken_links(root: Path) -> list[str]:
             continue
         text = strip_fences(md.read_text(encoding="utf-8"))
         for match in LINK.finditer(text):
-            target = link_target(match.group(1))
-            if target is None:
+            parsed = parse_link(match.group(1))
+            if parsed is None:
                 continue
-            dest = (md.parent / target).resolve()
-            try:
-                dest.relative_to(root)
-            except ValueError:
-                problems.append(f"{relative} -> {target} (outside repo)")
-                continue
-            if not dest.exists():
-                problems.append(f"{relative} -> {target}")
+            path, fragment = parsed
+            if not path:
+                dest = md
+                shown = f"#{fragment}"
+            else:
+                dest = (md.parent / path).resolve()
+                shown = path if fragment is None else f"{path}#{fragment}"
+                try:
+                    dest.relative_to(root)
+                except ValueError:
+                    problems.append(f"{relative} -> {shown} (outside repo)")
+                    continue
+                if not dest.exists():
+                    problems.append(f"{relative} -> {shown}")
+                    continue
+            if fragment and (not path or dest.suffix.lower() == ".md"):
+                anchors = heading_anchors(dest.read_text(encoding="utf-8"))
+                if fragment not in anchors:
+                    problems.append(f"{relative} -> {shown}")
     return problems
 
 

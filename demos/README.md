@@ -18,6 +18,7 @@ bash demos/run.sh
 | 泛型擦除 | [GenericsErasure.java](src/GenericsErasure.java) | [GenericsErasure.txt](transcripts/GenericsErasure.txt) |
 | 改了哈希键 | [EqualsHashCode.java](src/EqualsHashCode.java) | [EqualsHashCode.txt](transcripts/EqualsHashCode.txt) |
 | 资源按声明的反序关闭 | [TryWithResources.java](src/TryWithResources.java) | [TryWithResources.txt](transcripts/TryWithResources.txt) |
+| 后一个资源打开失败时只关已经打开的 | [CloseOrder.java](src/CloseOrder.java) | [CloseOrder.txt](transcripts/CloseOrder.txt) |
 | `add` 的字节码 | [BytecodeSample.java](src/BytecodeSample.java) | [BytecodeSample.javap.txt](transcripts/BytecodeSample.javap.txt) |
 | 自增丢失 | [LostUpdate.java](src/LostUpdate.java) | [LostUpdate.txt](transcripts/LostUpdate.txt) |
 | 线程池拒绝任务 | [ThreadPoolReject.java](src/ThreadPoolReject.java) | [ThreadPoolReject.txt](transcripts/ThreadPoolReject.txt) |

@@ -1,0 +1,11 @@
+# 术语索引
+
+这一页只做跳转。每个词指向仓库里已经写过的那一节。带 `#` 的链接要落到那一页的标题上，`python3 scripts/check_local_links.py` 会核对标题锚点。
+
+| 术语 | 在哪 |
+| --- | --- |
+| try-with-resources | [后一个资源打开失败](java/try-with-resources.md#后一个资源打开失败) |
+| equals / hashCode | [哈希键的字段不能再改](java/language.md#哈希键的字段不能再改) |
+| 虚拟线程 | [虚拟线程改变的是哪一层调度](java/concurrency.md#虚拟线程改变的是哪一层调度) |
+| 中断标记 | [中断](java/interrupts.md#中断) |
+| 类加载 | [JVM](java/jvm.md) |

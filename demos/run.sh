@@ -18,6 +18,7 @@ run ClassInitOnce
 run GenericsErasure
 run EqualsHashCode
 run TryWithResources
+run CloseOrder
 run BytecodeSample
 run LostUpdate
 run ThreadPoolReject
