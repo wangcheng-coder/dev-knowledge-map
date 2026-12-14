@@ -39,6 +39,7 @@ run HttpClientNote
 run VectorCaution
 run ClassFilePeek
 run SequencedMapOrder
+run StringTemplateCaution
 run ProxySelfInvocation
 run MiniContainer
 run TwoClassLoaders extra
