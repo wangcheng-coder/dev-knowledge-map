@@ -21,6 +21,7 @@ bash demos/run.sh
 | `add` 的字节码 | [BytecodeSample.java](src/BytecodeSample.java) | [BytecodeSample.javap.txt](transcripts/BytecodeSample.javap.txt) |
 | 自增丢失 | [LostUpdate.java](src/LostUpdate.java) | [LostUpdate.txt](transcripts/LostUpdate.txt) |
 | 线程池拒绝任务 | [ThreadPoolReject.java](src/ThreadPoolReject.java) | [ThreadPoolReject.txt](transcripts/ThreadPoolReject.txt) |
+| 中断会清掉标记 | [InterruptFlag.java](src/InterruptFlag.java) | [InterruptFlag.txt](transcripts/InterruptFlag.txt) |
 | Buffer 三个下标 | [BufferIndices.java](src/BufferIndices.java) | [BufferIndices.txt](transcripts/BufferIndices.txt) |
 | 长度前缀半包 | [FrameDecoder.java](src/FrameDecoder.java) | [FrameDecoder.txt](transcripts/FrameDecoder.txt) |
 | 自调用绕过代理 | [ProxySelfInvocation.java](src/ProxySelfInvocation.java) | [ProxySelfInvocation.txt](transcripts/ProxySelfInvocation.txt) |

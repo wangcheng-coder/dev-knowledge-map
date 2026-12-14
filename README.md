@@ -17,9 +17,9 @@
 | 操作系统 | [os](os/README.md) | 页表、write 与 fsync |
 | 网络 | [network](network/README.md) | TCP 握手 |
 | 运行时 | [runtime](runtime/README.md) | `add` 的字节码 |
-| Java | [java](java/README.md) | 传参、类加载、线程池、半包、事务代理 |
+| Java | [java](java/README.md) | 传参、类加载、线程池、中断、半包、事务代理 |
 
-演示索引和运行方法在 [demos/README.md](demos/README.md)。
+演示索引和运行方法在 [demos/README.md](demos/README.md)。正文里的相对链接用 `python3 scripts/check_local_links.py` 检查，测试是 `python3 scripts/test_check_local_links.py`。
 
 ## 和源码的关系
 

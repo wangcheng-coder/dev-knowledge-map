@@ -21,6 +21,7 @@ run TryWithResources
 run BytecodeSample
 run LostUpdate
 run ThreadPoolReject
+run InterruptFlag
 run BufferIndices
 run FrameDecoder
 run ProxySelfInvocation

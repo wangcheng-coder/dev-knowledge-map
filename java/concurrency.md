@@ -58,6 +58,8 @@ synchronized 做完
 
 每个任务都要能结束，或者能响应中断。演示里 `await` 若收到 `InterruptedException`，只调用 `Thread.currentThread().interrupt()` 把标记设回去。捕获异常本身不会把任务从池里拿掉，线程仍要自己结束这次 `run`。池关闭时先不再接收，再按策略等待已提交任务或尝试中断。
 
+`sleep` 抛出 `InterruptedException` 时会把中断标记清掉。`interrupt()`、`Thread.interrupted()` 和 `isInterrupted()` 的差别写在 [中断](interrupts.md)。
+
 ## 虚拟线程改变的是哪一层调度
 
 JDK 21 的虚拟线程由 JVM 调度到少数平台线程上。阻塞式套接字在阻塞时会让出载体，所以大量“一请求一线程”的阻塞代码可以同时存在。CPU 计算的并行度仍然受核数限制，虚拟线程不会把一段纯计算变成更多并行。
