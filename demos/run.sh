@@ -18,6 +18,7 @@ run ClassInitOnce
 run GenericsErasure
 run EqualsHashCode
 run SealedExhaustiveness
+run PatternSwitchPitfalls
 run RecordEquals
 run SequencedPitfalls
 run OptionalMisuse

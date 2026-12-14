@@ -6,22 +6,23 @@ Java 部分按程序真正执行的顺序写。每一节能在 `demos` 里跑通
 | --- | --- | --- |
 | 1 | [语言与类型](language.md) | PassByValue、InitOrder、ClassInitOnce、GenericsErasure、EqualsHashCode、TryWithResources |
 | 2 | [密封类](sealed-classes.md) | SealedExhaustiveness |
-| 3 | [记录类](records.md) | RecordEquals |
-| 4 | [有序集合](sequenced-collection.md) | SequencedPitfalls |
-| 5 | [Optional](optional.md) | OptionalMisuse |
-| 6 | [资源关闭](try-with-resources.md) | CloseOrder，并对照 TryWithResources |
-| 7 | [JVM](jvm.md) | BytecodeSample、TwoClassLoaders、ClassInitOnce |
-| 8 | [并发](concurrency.md) | LostUpdate、ThreadPoolReject |
-| 9 | [虚拟线程](virtual-threads.md) | VirtualThreadSchedule |
-| 10 | [结构化并发](structured-concurrency.md) | StructuredScope |
-| 11 | [作用域值](scoped-values.md) | ScopedBinding |
-| 12 | [中断](interrupts.md) | InterruptFlag |
-| 13 | [I/O 与网络](io-and-network.md) | BufferIndices、FrameDecoder，并对照 TCP 握手 |
-| 14 | [HTTP 客户端](http-client.md) | HttpClientNote |
-| 15 | [数据访问](data.md) | IsolationSim、WritePath |
-| 16 | [框架](frameworks.md) | ProxySelfInvocation、MiniContainer |
-| 17 | [工程化](engineering.md) | 构建和测试的步骤，配合上面任一演示 |
-| 18 | [项目索引](projects.md) | 按层跳到外部仓库 |
+| 3 | [模式匹配的 switch](pattern-switch.md) | PatternSwitchPitfalls |
+| 4 | [记录类](records.md) | RecordEquals |
+| 5 | [有序集合](sequenced-collection.md) | SequencedPitfalls |
+| 6 | [Optional](optional.md) | OptionalMisuse |
+| 7 | [资源关闭](try-with-resources.md) | CloseOrder，并对照 TryWithResources |
+| 8 | [JVM](jvm.md) | BytecodeSample、TwoClassLoaders、ClassInitOnce |
+| 9 | [并发](concurrency.md) | LostUpdate、ThreadPoolReject |
+| 10 | [虚拟线程](virtual-threads.md) | VirtualThreadSchedule |
+| 11 | [结构化并发](structured-concurrency.md) | StructuredScope |
+| 12 | [作用域值](scoped-values.md) | ScopedBinding |
+| 13 | [中断](interrupts.md) | InterruptFlag |
+| 14 | [I/O 与网络](io-and-network.md) | BufferIndices、FrameDecoder，并对照 TCP 握手 |
+| 15 | [HTTP 客户端](http-client.md) | HttpClientNote |
+| 16 | [数据访问](data.md) | IsolationSim、WritePath |
+| 17 | [框架](frameworks.md) | ProxySelfInvocation、MiniContainer |
+| 18 | [工程化](engineering.md) | 构建和测试的步骤，配合上面任一演示 |
+| 19 | [项目索引](projects.md) | 按层跳到外部仓库 |
 
 排障时先对现象：
 
@@ -30,6 +31,7 @@ Java 部分按程序真正执行的顺序写。每一节能在 `demos` 里跑通
 | 参数改了但调用方没变，或对象字段被改了 | [语言与类型](language.md) 的传参 |
 | 构造器里读到 null | [语言与类型](language.md) 的初始化 |
 | 新增许可类型后分支没跟上，或子类从 non-sealed 下面长出来 | [密封类](sealed-classes.md) |
+| null 掉进类型分支，或 default 把新的许可类型吃掉 | [模式匹配的 switch](pattern-switch.md) |
 | 两个记录看起来一样但 equals 为 false，或放进 Map 后改了列表就找不到 | [记录类](records.md) |
 | 反转视图改了原列表，或空列表取第一个失败 | [有序集合](sequenced-collection.md) |
 | 有值时备用计算仍执行，或 `get()` 抛出 NoSuchElementException | [Optional](optional.md) |

@@ -7,6 +7,7 @@
 | try-with-resources | [后一个资源打开失败](java/try-with-resources.md#后一个资源打开失败) |
 | equals / hashCode | [哈希键的字段不能再改](java/language.md#哈希键的字段不能再改) |
 | 密封类 | [许可类型没有全覆盖](java/sealed-classes.md#许可类型没有全覆盖) |
+| 模式匹配的 switch | [null 不会走进类型分支](java/pattern-switch.md#null-不会走进类型分支) |
 | 记录类 | [数组组件按引用比较](java/records.md#数组组件按引用比较) |
 | 有序集合 | [反转视图会改到原列表](java/sequenced-collection.md#反转视图会改到原列表) |
 | HTTP 客户端 | [点名 HTTP2 仍可能用上一代](java/http-client.md#点名-http2-仍可能用上一代) |

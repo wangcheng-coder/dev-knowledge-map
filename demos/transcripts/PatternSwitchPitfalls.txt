@@ -1,0 +1,11 @@
+场景1 null 不会走进类型分支
+选择器 null 没有 case null: 失败 空指针
+选择器 null 有 case null: 走到 null
+选择器 Circle: 走到 Circle
+场景2 父类型在前会挡住子类型
+父类型在前 子类型在后: 编译失败 被挡住
+子类型在前 父类型在后: 走到 Circle
+场景3 default 会吞掉新类型
+没有 default 时新增 Triangle: 编译失败 未覆盖
+有 default 时新增 Triangle: 走到 default
+when 守卫不算覆盖: 未穷尽=true

@@ -17,7 +17,7 @@
 | 操作系统 | [os](os/README.md) | 页表、write 与 fsync |
 | 网络 | [network](network/README.md) | TCP 握手 |
 | 运行时 | [runtime](runtime/README.md) | `add` 的字节码 |
-| Java | [java](java/README.md) | 传参、密封类、记录类、有序集合、Optional、类加载、资源关闭、线程池、虚拟线程、结构化并发、作用域值、中断、半包、HTTP 客户端、事务代理 |
+| Java | [java](java/README.md) | 传参、密封类、模式匹配、记录类、有序集合、Optional、类加载、资源关闭、线程池、虚拟线程、结构化并发、作用域值、中断、半包、HTTP 客户端、事务代理 |
 
 演示索引和运行方法在 [demos/README.md](demos/README.md)。术语跳转在 [GLOSSARY.md](GLOSSARY.md)。正文里的相对链接用 `python3 scripts/check_local_links.py` 检查，带 `#` 的链接还要落到目标页的标题上。测试是 `python3 scripts/test_check_local_links.py`。
 

@@ -18,6 +18,7 @@ bash demos/run.sh
 | 泛型擦除 | [GenericsErasure.java](src/GenericsErasure.java) | [GenericsErasure.txt](transcripts/GenericsErasure.txt) |
 | 改了哈希键 | [EqualsHashCode.java](src/EqualsHashCode.java) | [EqualsHashCode.txt](transcripts/EqualsHashCode.txt) |
 | 密封类型的许可列表和 non-sealed | [SealedExhaustiveness.java](src/SealedExhaustiveness.java) | [SealedExhaustiveness.txt](transcripts/SealedExhaustiveness.txt) |
+| switch 的 null、支配和 default | [PatternSwitchPitfalls.java](src/PatternSwitchPitfalls.java) | [PatternSwitchPitfalls.txt](transcripts/PatternSwitchPitfalls.txt) |
 | 记录类的数组组件和可变列表 | [RecordEquals.java](src/RecordEquals.java) | [RecordEquals.txt](transcripts/RecordEquals.txt) |
 | 有序集合的反转视图 | [SequencedPitfalls.java](src/SequencedPitfalls.java) | [SequencedPitfalls.txt](transcripts/SequencedPitfalls.txt) |
 | Optional 的 orElse 与 get | [OptionalMisuse.java](src/OptionalMisuse.java) | [OptionalMisuse.txt](transcripts/OptionalMisuse.txt) |
