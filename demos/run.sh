@@ -38,6 +38,7 @@ run FrameDecoder
 run HttpClientNote
 run VectorCaution
 run ClassFilePeek
+run SequencedMapOrder
 run ProxySelfInvocation
 run MiniContainer
 run TwoClassLoaders extra
