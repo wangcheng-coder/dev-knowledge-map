@@ -20,3 +20,4 @@
 | 类加载 | [JVM](java/jvm.md) |
 | 外部函数 | [区域关闭以后不能再读](runtime/foreign-function.md#区域关闭以后不能再读) |
 | 向量 API | [向量宽度会改变车道数](java/vector-api.md#向量宽度会改变车道数) |
+| 类文件 API | [主版本不能单独判断预览](java/class-file-api.md#主版本不能单独判断预览) |

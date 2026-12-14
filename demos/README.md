@@ -37,6 +37,7 @@ bash demos/run.sh
 | 长度前缀半包 | [FrameDecoder.java](src/FrameDecoder.java) | [FrameDecoder.txt](transcripts/FrameDecoder.txt) |
 | HTTP 客户端的版本偏好和流 | [HttpClientNote.java](src/HttpClientNote.java) | [HttpClientNote.txt](transcripts/HttpClientNote.txt) |
 | 向量宽度和掩码 | [VectorCaution.java](src/VectorCaution.java) | [VectorCaution.txt](transcripts/VectorCaution.txt) |
+| 类文件头和常量池计数 | [ClassFilePeek.java](src/ClassFilePeek.java) | [ClassFilePeek.txt](transcripts/ClassFilePeek.txt) |
 | 自调用绕过代理 | [ProxySelfInvocation.java](src/ProxySelfInvocation.java) | [ProxySelfInvocation.txt](transcripts/ProxySelfInvocation.txt) |
 | 循环依赖的早期缓存 | [MiniContainer.java](src/MiniContainer.java) | [MiniContainer.txt](transcripts/MiniContainer.txt) |
 | 两个类加载器 | [TwoClassLoaders.java](src/TwoClassLoaders.java) | [TwoClassLoaders.txt](transcripts/TwoClassLoaders.txt) |

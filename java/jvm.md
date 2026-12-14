@@ -30,7 +30,7 @@ max_stack=2 max_locals=3 code_length=6
 7. `iload_2` 再把 42 压栈。
 8. `ireturn` 弹出 42，丢弃这个帧，调用方的 `main` 拿到返回值。`main` 打印 42，见 [BytecodeSample.txt](../demos/transcripts/BytecodeSample.txt)。
 
-解释器就是按程序计数器逐条做上面的事。程序计数器是线程私有的，记录的是下一条字节码在这个方法里的偏移。
+解释器就是按程序计数器逐条做上面的事。程序计数器是线程私有的，记录的是下一条字节码在这个方法里的偏移。这些指令放在 class 文件里。主版本相同仍可能是预览类，常量池下标 0 不放条目，见 [类文件 API](class-file-api.md#主版本不能单独判断预览)。
 
 ## 类的身份包含加载器
 
