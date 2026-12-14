@@ -17,10 +17,11 @@ Java 部分按程序真正执行的顺序写。每一节能在 `demos` 里跑通
 | 11 | [作用域值](scoped-values.md) | ScopedBinding |
 | 12 | [中断](interrupts.md) | InterruptFlag |
 | 13 | [I/O 与网络](io-and-network.md) | BufferIndices、FrameDecoder，并对照 TCP 握手 |
-| 14 | [数据访问](data.md) | IsolationSim、WritePath |
-| 15 | [框架](frameworks.md) | ProxySelfInvocation、MiniContainer |
-| 16 | [工程化](engineering.md) | 构建和测试的步骤，配合上面任一演示 |
-| 17 | [项目索引](projects.md) | 按层跳到外部仓库 |
+| 14 | [HTTP 客户端](http-client.md) | HttpClientNote |
+| 15 | [数据访问](data.md) | IsolationSim、WritePath |
+| 16 | [框架](frameworks.md) | ProxySelfInvocation、MiniContainer |
+| 17 | [工程化](engineering.md) | 构建和测试的步骤，配合上面任一演示 |
+| 18 | [项目索引](projects.md) | 按层跳到外部仓库 |
 
 排障时先对现象：
 
@@ -40,6 +41,7 @@ Java 部分按程序真正执行的顺序写。每一节能在 `demos` 里跑通
 | 后打开的资源没有构造完，或关闭异常盖住了业务异常 | [资源关闭](try-with-resources.md) |
 | 任务吞掉中断后停不下来 | [中断](interrupts.md) |
 | 粘包、半包、Buffer 下标越界 | [I/O 与网络](io-and-network.md) |
+| 点名 HTTP/2 却跑成 HTTP/1.1，或取消一条请求把别的流也拆了 | [HTTP 客户端](http-client.md) |
 | 读到未提交数据、write 返回后掉电丢失 | [数据访问](data.md) |
 | 事务注解没有生效、循环依赖 | [框架](frameworks.md) |
 

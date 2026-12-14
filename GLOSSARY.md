@@ -9,6 +9,7 @@
 | 密封类 | [许可类型没有全覆盖](java/sealed-classes.md#许可类型没有全覆盖) |
 | 记录类 | [数组组件按引用比较](java/records.md#数组组件按引用比较) |
 | 有序集合 | [反转视图会改到原列表](java/sequenced-collection.md#反转视图会改到原列表) |
+| HTTP 客户端 | [点名 HTTP2 仍可能用上一代](java/http-client.md#点名-http2-仍可能用上一代) |
 | Optional | [Optional](java/optional.md#optional) |
 | 虚拟线程 | [套接字阻塞会让出载体](java/virtual-threads.md#套接字阻塞会让出载体) |
 | 结构化并发 | [子任务失败会取消同级](java/structured-concurrency.md#子任务失败会取消同级) |

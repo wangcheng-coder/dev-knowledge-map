@@ -32,6 +32,7 @@ run ScopedBinding
 run InterruptFlag
 run BufferIndices
 run FrameDecoder
+run HttpClientNote
 run ProxySelfInvocation
 run MiniContainer
 run TwoClassLoaders extra
