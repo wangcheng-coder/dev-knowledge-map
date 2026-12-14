@@ -24,6 +24,7 @@ Java 部分按程序真正执行的顺序写。每一节能在 `demos` 里跑通
 | 18 | [框架](frameworks.md) | ProxySelfInvocation、MiniContainer |
 | 19 | [工程化](engineering.md) | 构建和测试的步骤，配合上面任一演示 |
 | 20 | [项目索引](projects.md) | 按层跳到外部仓库 |
+| 21 | [向量 API](vector-api.md) | VectorCaution |
 
 排障时先对现象：
 
@@ -46,6 +47,7 @@ Java 部分按程序真正执行的顺序写。每一节能在 `demos` 里跑通
 | 任务吞掉中断后停不下来 | [中断](interrupts.md) |
 | 粘包、半包、Buffer 下标越界 | [I/O 与网络](io-and-network.md) |
 | 点名 HTTP/2 却跑成 HTTP/1.1，或取消一条请求把别的流也拆了 | [HTTP 客户端](http-client.md) |
+| 向量宽度被写成固定车道数，或掩码为假的车道也被改掉 | [向量 API](vector-api.md) |
 | 读到未提交数据、write 返回后掉电丢失 | [数据访问](data.md) |
 | 事务注解没有生效、循环依赖 | [框架](frameworks.md) |
 

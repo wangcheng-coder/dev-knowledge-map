@@ -36,6 +36,7 @@ run InterruptFlag
 run BufferIndices
 run FrameDecoder
 run HttpClientNote
+run VectorCaution
 run ProxySelfInvocation
 run MiniContainer
 run TwoClassLoaders extra
