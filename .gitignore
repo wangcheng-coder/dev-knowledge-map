@@ -5,3 +5,4 @@
 demos/out/
 demos/extra/
 *.class
+__pycache__/

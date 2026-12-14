@@ -6,6 +6,7 @@
 | --- | --- |
 | try-with-resources | [后一个资源打开失败](java/try-with-resources.md#后一个资源打开失败) |
 | equals / hashCode | [哈希键的字段不能再改](java/language.md#哈希键的字段不能再改) |
+| 密封类 | [许可类型没有全覆盖](java/sealed-classes.md#许可类型没有全覆盖) |
 | Optional | [Optional](java/optional.md#optional) |
 | 虚拟线程 | [套接字阻塞会让出载体](java/virtual-threads.md#套接字阻塞会让出载体) |
 | 中断标记 | [中断](java/interrupts.md#中断) |

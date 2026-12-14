@@ -1,0 +1,7 @@
+Circle 是 final: true
+OpenMark 仍是 sealed: false
+只处理 Circle 和 Rect 时，许可列表里还剩下: OpenMark
+圆 r=3
+矩形 2x4
+Stamp 走进 Stamp 分支 text=ok
+ExtraStamp 走进 Stamp 分支 text=extra

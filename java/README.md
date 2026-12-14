@@ -5,17 +5,18 @@ Java 部分按程序真正执行的顺序写。每一节能在 `demos` 里跑通
 | 顺序 | 页 | 跑这些演示 |
 | --- | --- | --- |
 | 1 | [语言与类型](language.md) | PassByValue、InitOrder、ClassInitOnce、GenericsErasure、EqualsHashCode、TryWithResources |
-| 2 | [Optional](optional.md) | OptionalMisuse |
-| 3 | [资源关闭](try-with-resources.md) | CloseOrder，并对照 TryWithResources |
-| 4 | [JVM](jvm.md) | BytecodeSample、TwoClassLoaders、ClassInitOnce |
-| 5 | [并发](concurrency.md) | LostUpdate、ThreadPoolReject |
-| 6 | [虚拟线程](virtual-threads.md) | VirtualThreadSchedule |
-| 7 | [中断](interrupts.md) | InterruptFlag |
-| 8 | [I/O 与网络](io-and-network.md) | BufferIndices、FrameDecoder，并对照 TCP 握手 |
-| 9 | [数据访问](data.md) | IsolationSim、WritePath |
-| 10 | [框架](frameworks.md) | ProxySelfInvocation、MiniContainer |
-| 11 | [工程化](engineering.md) | 构建和测试的步骤，配合上面任一演示 |
-| 12 | [项目索引](projects.md) | 按层跳到外部仓库 |
+| 2 | [密封类](sealed-classes.md) | SealedExhaustiveness |
+| 3 | [Optional](optional.md) | OptionalMisuse |
+| 4 | [资源关闭](try-with-resources.md) | CloseOrder，并对照 TryWithResources |
+| 5 | [JVM](jvm.md) | BytecodeSample、TwoClassLoaders、ClassInitOnce |
+| 6 | [并发](concurrency.md) | LostUpdate、ThreadPoolReject |
+| 7 | [虚拟线程](virtual-threads.md) | VirtualThreadSchedule |
+| 8 | [中断](interrupts.md) | InterruptFlag |
+| 9 | [I/O 与网络](io-and-network.md) | BufferIndices、FrameDecoder，并对照 TCP 握手 |
+| 10 | [数据访问](data.md) | IsolationSim、WritePath |
+| 11 | [框架](frameworks.md) | ProxySelfInvocation、MiniContainer |
+| 12 | [工程化](engineering.md) | 构建和测试的步骤，配合上面任一演示 |
+| 13 | [项目索引](projects.md) | 按层跳到外部仓库 |
 
 排障时先对现象：
 
@@ -23,6 +24,7 @@ Java 部分按程序真正执行的顺序写。每一节能在 `demos` 里跑通
 | --- | --- |
 | 参数改了但调用方没变，或对象字段被改了 | [语言与类型](language.md) 的传参 |
 | 构造器里读到 null | [语言与类型](language.md) 的初始化 |
+| 新增许可类型后分支没跟上，或子类从 non-sealed 下面长出来 | [密封类](sealed-classes.md) |
 | 有值时备用计算仍执行，或 `get()` 抛出 NoSuchElementException | [Optional](optional.md) |
 | 类找不到、同一份 class 变成两种类型 | [JVM](jvm.md) 的类加载 |
 | 计数偏小、任务被拒绝、线程池堆内存 | [并发](concurrency.md) |
