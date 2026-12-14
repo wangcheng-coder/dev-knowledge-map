@@ -18,6 +18,7 @@ bash demos/run.sh
 | 泛型擦除 | [GenericsErasure.java](src/GenericsErasure.java) | [GenericsErasure.txt](transcripts/GenericsErasure.txt) |
 | 改了哈希键 | [EqualsHashCode.java](src/EqualsHashCode.java) | [EqualsHashCode.txt](transcripts/EqualsHashCode.txt) |
 | 密封类型的许可列表和 non-sealed | [SealedExhaustiveness.java](src/SealedExhaustiveness.java) | [SealedExhaustiveness.txt](transcripts/SealedExhaustiveness.txt) |
+| 记录类的数组组件和可变列表 | [RecordEquals.java](src/RecordEquals.java) | [RecordEquals.txt](transcripts/RecordEquals.txt) |
 | Optional 的 orElse 与 get | [OptionalMisuse.java](src/OptionalMisuse.java) | [OptionalMisuse.txt](transcripts/OptionalMisuse.txt) |
 | 资源按声明的反序关闭 | [TryWithResources.java](src/TryWithResources.java) | [TryWithResources.txt](transcripts/TryWithResources.txt) |
 | 后一个资源打开失败时只关已经打开的 | [CloseOrder.java](src/CloseOrder.java) | [CloseOrder.txt](transcripts/CloseOrder.txt) |

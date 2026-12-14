@@ -1,0 +1,6 @@
+相同组件 equals=true 同一对象=false
+相同组件 hash 相等=true
+数组内容相同 equals=false Arrays.equals=true
+同一数组引用 equals=true
+改列表前 hash=151
+改列表后 hash=4802 变了=true

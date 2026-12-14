@@ -18,6 +18,7 @@ run ClassInitOnce
 run GenericsErasure
 run EqualsHashCode
 run SealedExhaustiveness
+run RecordEquals
 run OptionalMisuse
 run TryWithResources
 run CloseOrder
