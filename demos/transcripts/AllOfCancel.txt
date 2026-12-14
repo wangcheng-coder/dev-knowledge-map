@@ -1,0 +1,16 @@
+场景1 取消组合不会取消子任务
+allOf 取消=true
+allOf 已取消=true
+子任务A 已取消=false
+子任务B 已取消=false
+子任务A 完成=true
+子任务B 完成=true
+子任务A 结果=ok
+子任务B 结果=ok
+场景2 一个失败还要等其余任务
+失败后 allOf 已完成=false
+子任务B 已完成=false
+子任务B 完成=true
+子任务B 结果=ok
+allOf 已异常=true
+allOf 原因=boom

@@ -27,6 +27,7 @@ bash demos/run.sh
 | `add` 的字节码 | [BytecodeSample.java](src/BytecodeSample.java) | [BytecodeSample.javap.txt](transcripts/BytecodeSample.javap.txt) |
 | 自增丢失 | [LostUpdate.java](src/LostUpdate.java) | [LostUpdate.txt](transcripts/LostUpdate.txt) |
 | 线程池拒绝任务 | [ThreadPoolReject.java](src/ThreadPoolReject.java) | [ThreadPoolReject.txt](transcripts/ThreadPoolReject.txt) |
+| allOf 的取消和提前失败 | [AllOfCancel.java](src/AllOfCancel.java) | [AllOfCancel.txt](transcripts/AllOfCancel.txt) |
 | 套接字让出载体，监视器钉住载体 | [VirtualThreadSchedule.java](src/VirtualThreadSchedule.java) | [VirtualThreadSchedule.txt](transcripts/VirtualThreadSchedule.txt) |
 | 子任务失败取消同级 | [StructuredScope.java](src/StructuredScope.java) | [StructuredScope.txt](transcripts/StructuredScope.txt) |
 | 作用域值只在这次调用里 | [ScopedBinding.java](src/ScopedBinding.java) | [ScopedBinding.txt](transcripts/ScopedBinding.txt) |

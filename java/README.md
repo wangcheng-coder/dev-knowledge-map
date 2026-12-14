@@ -13,16 +13,17 @@ Java 部分按程序真正执行的顺序写。每一节能在 `demos` 里跑通
 | 7 | [资源关闭](try-with-resources.md) | CloseOrder，并对照 TryWithResources |
 | 8 | [JVM](jvm.md) | BytecodeSample、TwoClassLoaders、ClassInitOnce |
 | 9 | [并发](concurrency.md) | LostUpdate、ThreadPoolReject |
-| 10 | [虚拟线程](virtual-threads.md) | VirtualThreadSchedule |
-| 11 | [结构化并发](structured-concurrency.md) | StructuredScope |
-| 12 | [作用域值](scoped-values.md) | ScopedBinding |
-| 13 | [中断](interrupts.md) | InterruptFlag |
-| 14 | [I/O 与网络](io-and-network.md) | BufferIndices、FrameDecoder，并对照 TCP 握手 |
-| 15 | [HTTP 客户端](http-client.md) | HttpClientNote |
-| 16 | [数据访问](data.md) | IsolationSim、WritePath |
-| 17 | [框架](frameworks.md) | ProxySelfInvocation、MiniContainer |
-| 18 | [工程化](engineering.md) | 构建和测试的步骤，配合上面任一演示 |
-| 19 | [项目索引](projects.md) | 按层跳到外部仓库 |
+| 10 | [allOf 的取消](allof-cancel.md) | AllOfCancel |
+| 11 | [虚拟线程](virtual-threads.md) | VirtualThreadSchedule |
+| 12 | [结构化并发](structured-concurrency.md) | StructuredScope |
+| 13 | [作用域值](scoped-values.md) | ScopedBinding |
+| 14 | [中断](interrupts.md) | InterruptFlag |
+| 15 | [I/O 与网络](io-and-network.md) | BufferIndices、FrameDecoder，并对照 TCP 握手 |
+| 16 | [HTTP 客户端](http-client.md) | HttpClientNote |
+| 17 | [数据访问](data.md) | IsolationSim、WritePath |
+| 18 | [框架](frameworks.md) | ProxySelfInvocation、MiniContainer |
+| 19 | [工程化](engineering.md) | 构建和测试的步骤，配合上面任一演示 |
+| 20 | [项目索引](projects.md) | 按层跳到外部仓库 |
 
 排障时先对现象：
 
@@ -37,6 +38,7 @@ Java 部分按程序真正执行的顺序写。每一节能在 `demos` 里跑通
 | 有值时备用计算仍执行，或 `get()` 抛出 NoSuchElementException | [Optional](optional.md) |
 | 类找不到、同一份 class 变成两种类型 | [JVM](jvm.md) 的类加载 |
 | 计数偏小、任务被拒绝、线程池堆内存 | [并发](concurrency.md) |
+| 取消 allOf 之后子任务还在跑，或一个失败后 join 一直不返回 | [allOf 的取消](allof-cancel.md) |
 | 套接字在等，别的任务却跑不起来 | [虚拟线程](virtual-threads.md) |
 | 子任务失败后同级还在跑，或方法返回以后还有任务在写 | [结构化并发](structured-concurrency.md) |
 | 线程池下一任务还读到上一个用户，或这次调用结束以后还能读到绑定 | [作用域值](scoped-values.md) |

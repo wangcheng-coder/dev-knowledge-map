@@ -27,6 +27,7 @@ run CloseOrder
 run BytecodeSample
 run LostUpdate
 run ThreadPoolReject
+run AllOfCancel
 run VirtualThreadSchedule
 run StructuredScope
 run ScopedBinding
