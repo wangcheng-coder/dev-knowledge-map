@@ -11,5 +11,6 @@
 | Optional | [Optional](java/optional.md#optional) |
 | 虚拟线程 | [套接字阻塞会让出载体](java/virtual-threads.md#套接字阻塞会让出载体) |
 | 结构化并发 | [子任务失败会取消同级](java/structured-concurrency.md#子任务失败会取消同级) |
+| 作用域值 | [绑定只在这次调用里](java/scoped-values.md#绑定只在这次调用里) |
 | 中断标记 | [中断](java/interrupts.md#中断) |
 | 类加载 | [JVM](java/jvm.md) |

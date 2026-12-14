@@ -27,6 +27,7 @@ bash demos/run.sh
 | 线程池拒绝任务 | [ThreadPoolReject.java](src/ThreadPoolReject.java) | [ThreadPoolReject.txt](transcripts/ThreadPoolReject.txt) |
 | 套接字让出载体，监视器钉住载体 | [VirtualThreadSchedule.java](src/VirtualThreadSchedule.java) | [VirtualThreadSchedule.txt](transcripts/VirtualThreadSchedule.txt) |
 | 子任务失败取消同级 | [StructuredScope.java](src/StructuredScope.java) | [StructuredScope.txt](transcripts/StructuredScope.txt) |
+| 作用域值只在这次调用里 | [ScopedBinding.java](src/ScopedBinding.java) | [ScopedBinding.txt](transcripts/ScopedBinding.txt) |
 | 中断会清掉标记 | [InterruptFlag.java](src/InterruptFlag.java) | [InterruptFlag.txt](transcripts/InterruptFlag.txt) |
 | Buffer 三个下标 | [BufferIndices.java](src/BufferIndices.java) | [BufferIndices.txt](transcripts/BufferIndices.txt) |
 | 长度前缀半包 | [FrameDecoder.java](src/FrameDecoder.java) | [FrameDecoder.txt](transcripts/FrameDecoder.txt) |

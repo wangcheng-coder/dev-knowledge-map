@@ -45,7 +45,7 @@ join 成功 运行中=0
 写审计 仍在跑，没有人 join 它
 ```
 
-虚拟线程改变的是谁在跑这些任务，见 [虚拟线程](virtual-threads.md)。任务被线程池拒绝的顺序仍在 [并发](concurrency.md)。
+虚拟线程改变的是谁在跑这些任务，见 [虚拟线程](virtual-threads.md)。传给这次调用、调用结束就消失的值，见 [作用域值](scoped-values.md#绑定只在这次调用里)。任务被线程池拒绝的顺序仍在 [并发](concurrency.md)。
 
 ## 源码入口
 

@@ -27,6 +27,7 @@ run LostUpdate
 run ThreadPoolReject
 run VirtualThreadSchedule
 run StructuredScope
+run ScopedBinding
 run InterruptFlag
 run BufferIndices
 run FrameDecoder
