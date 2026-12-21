@@ -47,6 +47,21 @@ class CheckLocalLinksTest(unittest.TestCase):
             ["a.md -> #no-such-heading", "a.md -> missing.md", "a.md -> missing.png"],
         )
 
+    def test_links_and_headings_inside_examples_are_not_navigation(self):
+        checker = load_checker()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "guide.md").write_text(
+                "# Real\n````markdown\n```\n# Example\n[fake](lost.md)\n"
+                "```` not a closer\n   ````  \n"
+                "[real](#real)\n[bad](#example)\n  ~~~python\n"
+                "# Hidden\n[fake](another.md)\n  ~~~~\n"
+                "text with ```inline``` before a real [missing](visible.md)\n"
+                "~~~\n# Also hidden\n[fake](unterminated.md)\n", encoding="utf-8"
+            )
+            self.assertEqual(checker.broken_links(root),
+                             ["guide.md -> #example", "guide.md -> visible.md"])
+
     def test_duplicate_headings_and_fenced_headings(self):
         checker = load_checker()
         with tempfile.TemporaryDirectory() as tmp:

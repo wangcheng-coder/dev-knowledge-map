@@ -19,7 +19,7 @@
 | 运行时 | [runtime](runtime/README.md) | `add` 的字节码、外部函数、内存段对齐 |
 | Java | [java](java/README.md) | 传参、密封类、模式匹配、记录类、有序集合、Optional、类加载、资源关闭、线程池、allOf、虚拟线程、结构化并发、作用域值、中断、半包、HTTP 客户端、事务代理、向量 API、类文件 API、有序映射、字符串模板、收集器 |
 
-演示索引和运行方法在 [demos/README.md](demos/README.md)。术语跳转在 [GLOSSARY.md](GLOSSARY.md)。正文里的相对链接用 `python3 scripts/check_local_links.py` 检查，带 `#` 的链接还要落到目标页的标题上。测试是 `python3 scripts/test_check_local_links.py`。
+演示索引和运行方法在 [demos/README.md](demos/README.md)。术语跳转在 [GLOSSARY.md](GLOSSARY.md)。正文里的相对链接用 `python3 scripts/check_local_links.py` 检查，带 `#` 的链接还要落到目标页的标题上。示例代码块（反引号或波浪线围栏）中的链接、标题不算正文；更长的外层围栏可展示三反引号示例。测试是 `python3 scripts/test_check_local_links.py`。
 
 ## 和源码的关系
 

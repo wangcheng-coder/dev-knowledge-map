@@ -12,14 +12,32 @@ import re
 import sys
 from pathlib import Path
 
-FENCE = re.compile(r"```.*?```", re.DOTALL)
+FENCE_OPEN = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$")
 SLUG_PUNCT = re.compile(r"[^\w\- ]", re.UNICODE)
 
 
 def strip_fences(text: str) -> str:
-    return FENCE.sub("", text)
+    """Hide fenced examples without turning their URLs or headings into real links."""
+    visible = []
+    marker = ""
+    for line in text.splitlines(keepends=True):
+        raw = line.rstrip("\r\n")
+        if marker:
+            stripped = raw.lstrip(" ")
+            closer = stripped.rstrip(" \t")
+            if len(raw) - len(stripped) <= 3 and len(closer) >= len(marker) and set(closer) == {marker[0]}:
+                marker = ""
+            visible.append("\n")
+            continue
+        opener = FENCE_OPEN.match(raw)
+        if opener and (opener[1][0] != "`" or "`" not in opener[2]):
+            marker = opener[1]
+            visible.append("\n")
+        else:
+            visible.append(line)
+    return "".join(visible)
 
 
 def heading_slug(title: str) -> str:
