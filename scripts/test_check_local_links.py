@@ -18,6 +18,18 @@ def load_checker():
 
 
 class CheckLocalLinksTest(unittest.TestCase):
+    def test_parenthesized_link_and_image_targets(self):
+        checker = load_checker()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "plan(v2).md").write_text("# Done", encoding="utf-8")
+            (root / "sketch (v2).png").touch()
+            (root / "index.md").write_text(
+                '[plan](plan(v2).md#done) ![s](<sketch (v2).png>) [bad](gone(v2).md)',
+                encoding="utf-8",
+            )
+            self.assertEqual(checker.broken_links(root), ["index.md -> gone(v2).md"])
+
     def test_external_uri_references_do_not_become_local_files(self):
         checker = load_checker()
         with tempfile.TemporaryDirectory() as tmp:

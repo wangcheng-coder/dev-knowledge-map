@@ -15,7 +15,9 @@ from pathlib import Path
 from urllib.parse import unquote
 
 FENCE_OPEN = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
-LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+# Bracketed destinations can contain spaces and parentheses. In ordinary
+# paths, allow a balanced parenthesized component, e.g. guide(v2).md.
+LINK = re.compile(r"!?\[[^\]]*\]\((<[^>\r\n]+>(?:[ \t]+[^)\r\n]*)?|(?:[^()\r\n]|\([^()\r\n]*\))+)\)")
 HEADING = re.compile(r"^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$")
 SLUG_PUNCT = re.compile(r"[^\w\- ]", re.UNICODE)
 
