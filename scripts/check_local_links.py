@@ -15,7 +15,7 @@ from urllib.parse import unquote
 
 FENCE_OPEN = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
-HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$")
+HEADING = re.compile(r"^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$")
 SLUG_PUNCT = re.compile(r"[^\w\- ]", re.UNICODE)
 
 

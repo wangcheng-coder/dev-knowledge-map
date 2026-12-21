@@ -17,6 +17,19 @@ def load_checker():
 
 
 class CheckLocalLinksTest(unittest.TestCase):
+    def test_indented_heading_fragments_exclude_code_blocks(self):
+        checker = load_checker()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "guide.md").write_text(
+                " # First\n  ## Second\n   ### Third\n    # Example\n", encoding="utf-8"
+            )
+            (root / "index.md").write_text(
+                "[a](guide.md#first) [b](guide.md#second) [c](guide.md#third) [d](guide.md#example)",
+                encoding="utf-8",
+            )
+            self.assertEqual(checker.broken_links(root), ["index.md -> guide.md#example"])
+
     def test_reports_missing_files_and_heading_anchors(self):
         checker = load_checker()
         with tempfile.TemporaryDirectory() as tmp:
