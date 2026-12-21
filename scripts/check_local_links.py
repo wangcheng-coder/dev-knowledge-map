@@ -8,6 +8,7 @@ A repeated heading gets a numeric suffix: the second ``topic`` is ``topic-1``.
 
 from __future__ import annotations
 
+import os
 import re
 import sys
 from pathlib import Path
@@ -93,10 +94,14 @@ def broken_links(root: Path) -> list[str]:
     problems: list[str] = []
     # One index per target for this invocation; never reuse a stale index across runs.
     anchors_by_doc: dict[Path, set[str]] = {}
-    for md in sorted(root.rglob("*.md")):
+    documents = []
+    for directory, subdirs, filenames in os.walk(root):
+        # Prune before descent: .git and local caches can dwarf the docs.
+        subdirs[:] = [name for name in subdirs if not name.startswith(".")]
+        documents.extend(Path(directory) / name for name in filenames
+                         if not name.startswith(".") and Path(name).match("*.md"))
+    for md in sorted(documents):
         relative = md.relative_to(root)
-        if any(part.startswith(".") for part in relative.parts):
-            continue
         text = strip_fences(md.read_text(encoding="utf-8"))
         for match in LINK.finditer(text):
             parsed = parse_link(match.group(1))

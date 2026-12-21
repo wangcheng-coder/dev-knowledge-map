@@ -2,6 +2,7 @@
 """Tests for scripts/check_local_links.py."""
 
 import importlib.util
+import os
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -17,6 +18,21 @@ def load_checker():
 
 
 class CheckLocalLinksTest(unittest.TestCase):
+    def test_hidden_directories_are_pruned_before_scanning(self):
+        checker = load_checker()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            hidden = root / "docs" / ".cache"
+            hidden.mkdir(parents=True)
+            (hidden / "generated.md").write_text("[stale](gone.md)", encoding="utf-8")
+            (root / "docs" / "real.md").write_text("[bad](gone.md)", encoding="utf-8")
+            with patch("os.scandir", wraps=os.scandir) as scan:
+                self.assertEqual(checker.broken_links(root),
+                                 [f"{Path('docs/real.md')} -> gone.md"])
+            visited = [Path(call.args[0]).resolve() for call in scan.call_args_list]
+            self.assertIn(hidden.parent.resolve(), visited)
+            self.assertNotIn(hidden.resolve(), visited)
+
     def test_indented_heading_fragments_exclude_code_blocks(self):
         checker = load_checker()
         with tempfile.TemporaryDirectory() as tmp:
