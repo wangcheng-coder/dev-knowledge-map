@@ -63,6 +63,17 @@ class CheckLocalLinksTest(unittest.TestCase):
             self.assertEqual(checker.broken_links(root),
                              ["guide.md -> #example", "guide.md -> visible.md"])
 
+    def test_spaced_filenames_and_percent_encoded_fragments(self):
+        checker = load_checker()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "my guide.md").write_text("# Caf\u00e9", encoding="utf-8")
+            (root / "a.md").write_text(
+                '[literal](<my guide.md#caf%C3%A9> "Guide")\n'
+                '[encoded](my%20guide.md#caf%C3%A9)\n'
+                '[bad](<missing file.md>)', encoding="utf-8")
+            self.assertEqual(checker.broken_links(root), ["a.md -> missing file.md"])
+
     def test_repeated_fragment_links_share_a_fresh_index_per_run(self):
         checker = load_checker()
         with tempfile.TemporaryDirectory() as tmp:

@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 FENCE_OPEN = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
@@ -65,10 +66,10 @@ def parse_link(raw: str) -> tuple[str, str | None] | None:
     target = raw.strip()
     if target.startswith("<") and ">" in target:
         target = target[1 : target.index(">")].strip()
+    elif target and target[0] not in "\"'" and " " in target:
+        target = target.split()[0]
     if not target:
         return None
-    if target[0] not in "\"'" and " " in target:
-        target = target.split()[0]
     if target.startswith(("http://", "https://", "mailto:", "ftp://")):
         return None
     path, _, fragment = target.partition("#")
@@ -76,7 +77,9 @@ def parse_link(raw: str) -> tuple[str, str | None] | None:
     fragment = fragment.strip() or None
     if not path and fragment is None:
         return None
-    return path, fragment
+    decoded = unquote(path)
+    # An encoded NUL is not a filesystem path; report it as a missing target.
+    return (path if "\0" in decoded else decoded), unquote(fragment) if fragment else None
 
 
 def broken_links(root: Path) -> list[str]:
