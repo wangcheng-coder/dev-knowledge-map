@@ -18,6 +18,19 @@ def load_checker():
 
 
 class CheckLocalLinksTest(unittest.TestCase):
+    def test_missing_root_and_file_input_fail_instead_of_empty_success(self):
+        import contextlib
+        import io
+        checker = load_checker()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            f = root / "single.md"
+            f.touch()
+            for invalid in [root / "absent", f]:
+                with self.subTest(invalid=invalid), contextlib.redirect_stderr(io.StringIO()) as err:
+                    self.assertNotEqual(checker.main([str(invalid)]), 0)
+                    self.assertIn(str(invalid), err.getvalue())
+
     def test_parenthesized_link_and_image_targets(self):
         checker = load_checker()
         with tempfile.TemporaryDirectory() as tmp:

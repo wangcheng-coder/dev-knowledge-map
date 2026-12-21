@@ -136,6 +136,9 @@ def broken_links(root: Path) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     root = Path(args[0]).resolve() if args else Path(__file__).resolve().parent.parent
+    if not root.is_dir():
+        print(f"not a directory: {root}", file=sys.stderr)
+        return 2
     problems = broken_links(root)
     if problems:
         print("\n".join(problems))
