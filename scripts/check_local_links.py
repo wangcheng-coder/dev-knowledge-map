@@ -76,7 +76,8 @@ def parse_link(raw: str) -> tuple[str, str | None] | None:
         target = target.split()[0]
     if not target:
         return None
-    if target.startswith(("http://", "https://", "mailto:", "ftp://")):
+    # A network-path reference or URI scheme is not a repository file.
+    if target.startswith("//") or re.match(r"^[A-Za-z][A-Za-z0-9+.-]+:", target):
         return None
     path, _, fragment = target.partition("#")
     # Queries select a display mode, not a different filesystem entry.

@@ -18,6 +18,16 @@ def load_checker():
 
 
 class CheckLocalLinksTest(unittest.TestCase):
+    def test_external_uri_references_do_not_become_local_files(self):
+        checker = load_checker()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "index.md").write_text(
+                "[web](HTTPS://example.org/doc) ![image](//cdn.example.org/logo.png) "
+                "[call](tel:+1234) [local](missing.md)", encoding="utf-8"
+            )
+            self.assertEqual(checker.broken_links(root), ["index.md -> missing.md"])
+
     def test_hidden_directories_are_pruned_before_scanning(self):
         checker = load_checker()
         with tempfile.TemporaryDirectory() as tmp:
