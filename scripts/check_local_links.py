@@ -78,7 +78,8 @@ def parse_link(raw: str) -> tuple[str, str | None] | None:
     if target.startswith(("http://", "https://", "mailto:", "ftp://")):
         return None
     path, _, fragment = target.partition("#")
-    path = path.strip()
+    # Queries select a display mode, not a different filesystem entry.
+    path = path.partition("?")[0].strip()
     fragment = fragment.strip() or None
     if not path and fragment is None:
         return None

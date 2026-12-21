@@ -96,6 +96,17 @@ class CheckLocalLinksTest(unittest.TestCase):
         self.assertEqual(checker.heading_anchors("# Topic\n# Topic\n# Topic-1"),
                          {"topic", "topic-1", "topic-1-1"})
 
+    def test_queries_do_not_hide_missing_paths_or_anchors(self):
+        checker = load_checker()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "note.md").write_text("# Start", encoding="utf-8")
+            (root / "guide.md").write_text(
+                "# Home\n[self](?plain=1#home) [ok](note.md?plain=1#start) "
+                "[missing](gone.md?v=2) [broken](note.md?plain=1#missing)", encoding="utf-8")
+            self.assertEqual(checker.broken_links(root),
+                             ["guide.md -> gone.md", "guide.md -> note.md#missing"])
+
     def test_duplicate_headings_and_fenced_headings(self):
         checker = load_checker()
         with tempfile.TemporaryDirectory() as tmp:
