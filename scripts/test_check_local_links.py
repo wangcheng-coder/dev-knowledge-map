@@ -89,6 +89,13 @@ class CheckLocalLinksTest(unittest.TestCase):
                 self.assertEqual(checker.broken_links(root), [])
                 self.assertEqual(build.call_count, 2)
 
+    def test_literal_headings_colliding_with_generated_suffixes(self):
+        checker = load_checker()
+        self.assertEqual(checker.heading_anchors("# Topic\n# Topic-1\n# Topic"),
+                         {"topic", "topic-1", "topic-2"})
+        self.assertEqual(checker.heading_anchors("# Topic\n# Topic\n# Topic-1"),
+                         {"topic", "topic-1", "topic-1-1"})
+
     def test_duplicate_headings_and_fenced_headings(self):
         checker = load_checker()
         with tempfile.TemporaryDirectory() as tmp:

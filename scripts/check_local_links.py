@@ -56,9 +56,14 @@ def heading_anchors(text: str) -> set[str]:
         slug = heading_slug(match.group(1))
         if not slug:
             continue
-        seen = counts.get(slug, 0)
-        counts[slug] = seen + 1
-        found.add(slug if seen == 0 else f"{slug}-{seen}")
+        suffix = counts.get(slug, 0)
+        candidate = slug if suffix == 0 else f"{slug}-{suffix}"
+        # Explicit headings such as "Topic-1" can occupy a generated suffix.
+        while candidate in found:
+            suffix += 1
+            candidate = f"{slug}-{suffix}"
+        counts[slug] = suffix + 1
+        found.add(candidate)
     return found
 
 
