@@ -4,6 +4,7 @@
 import importlib.util
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 
@@ -61,6 +62,21 @@ class CheckLocalLinksTest(unittest.TestCase):
             )
             self.assertEqual(checker.broken_links(root),
                              ["guide.md -> #example", "guide.md -> visible.md"])
+
+    def test_repeated_fragment_links_share_a_fresh_index_per_run(self):
+        checker = load_checker()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "topics.md"
+            target.write_text("# First\n# Second\n", encoding="utf-8")
+            (root / "a.md").write_text("[one](topics.md#first) [two](topics.md#second)", encoding="utf-8")
+            (root / "b.md").write_text("[again](./topics.md#second) [bad](topics.md#third)", encoding="utf-8")
+            with patch.object(checker, "heading_anchors", wraps=checker.heading_anchors) as build:
+                self.assertEqual(checker.broken_links(root), ["b.md -> topics.md#third"])
+                self.assertEqual(build.call_count, 1)
+                target.write_text("# First\n# Second\n# Third\n", encoding="utf-8")
+                self.assertEqual(checker.broken_links(root), [])
+                self.assertEqual(build.call_count, 2)
 
     def test_duplicate_headings_and_fenced_headings(self):
         checker = load_checker()

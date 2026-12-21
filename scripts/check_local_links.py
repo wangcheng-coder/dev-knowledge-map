@@ -82,6 +82,8 @@ def parse_link(raw: str) -> tuple[str, str | None] | None:
 def broken_links(root: Path) -> list[str]:
     root = root.resolve()
     problems: list[str] = []
+    # One index per target for this invocation; never reuse a stale index across runs.
+    anchors_by_doc: dict[Path, set[str]] = {}
     for md in sorted(root.rglob("*.md")):
         relative = md.relative_to(root)
         if any(part.startswith(".") for part in relative.parts):
@@ -107,8 +109,9 @@ def broken_links(root: Path) -> list[str]:
                     problems.append(f"{relative} -> {shown}")
                     continue
             if fragment and (not path or dest.suffix.lower() == ".md"):
-                anchors = heading_anchors(dest.read_text(encoding="utf-8"))
-                if fragment not in anchors:
+                if dest not in anchors_by_doc:
+                    anchors_by_doc[dest] = heading_anchors(dest.read_text(encoding="utf-8"))
+                if fragment not in anchors_by_doc[dest]:
                     problems.append(f"{relative} -> {shown}")
     return problems
 
